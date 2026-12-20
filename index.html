@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MabarYukk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #1a0f2e;
+      --card: rgba(40, 25, 60, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f0e6ff;
+      --text-muted: #b8a9d4;
+      --accent: #c9a0ff;
+      --btn: rgba(70, 50, 100, 0.6);
+      --btn-hover: rgba(90, 65, 130, 0.8);
+      --green: #25D366;
+      --online: #4ade80;
+      --offline: #f87171;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
+      background: radial-gradient(ellipse at top, #2a1a45 0%, #1a0f2e 50%, #0f0818 100%);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 36px 22px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      text-align: center;
+      color: #f5e6ff;
+      text-shadow: 0 0 20px rgba(201, 160, 255, 0.4);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .desc {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-style: italic;
+      margin-bottom: 22px;
+      line-height: 1.5;
+      padding: 0 8px;
+    }
+
+    .server-info {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .server-info .ip {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #e8d5ff;
+      letter-spacing: 0.3px;
+    }
+
+    .server-info .port {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .status-card {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background 0.25s ease,
+                  box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .status-card:active {
+      transform: scale(0.97);
+    }
+
+    .status-card:hover {
+      background: rgba(0, 0, 0, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .status-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--offline);
+      box-shadow: 0 0 8px var(--offline);
+      transition: all 0.3s ease;
+    }
+
+    .status-dot.online {
+      background: var(--online);
+      box-shadow: 0 0 10px var(--online);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--offline);
+    }
+
+    .status-badge.online {
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--online);
+    }
+
+    .status-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f0e6ff;
+    }
+
+    .stat-value.loading {
+      font-size: 0.85rem;
+      opacity: 0.6;
+    }
+
+    .copy-hint {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      opacity: 0.7;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--btn);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 50px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background 0.25s ease,
+                  box-shadow 0.25s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:hover {
+      background: var(--btn-hover);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn .icon.wa {
+      background: var(--green);
+      padding: 7px;
+    }
+
+    .btn .icon.wa svg {
+      width: 100%;
+      height: 100%;
+      fill: white;
+    }
+
+    .btn .icon.mail {
+      background: linear-gradient(135deg, #5a4a7a, #3d2f5a);
+      color: #e0d0ff;
+    }
+
+    .btn .label {
+      flex: 1;
+      text-align: left;
+    }
+
+    .btn .arrow {
+      opacity: 0.5;
+      font-size: 1.1rem;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn:hover .arrow {
+      transform: translateX(4px);
+      opacity: 0.9;
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(40, 30, 60, 0.95);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 100;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .refresh-info {
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      opacity: 0.6;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #8a5cd6, #5b3a9e);
+      border-color: rgba(255,255,255,0.18);
+      box-shadow: 0 6px 18px rgba(138, 92, 214, 0.35);
+    }
+    .btn.primary:hover { background: linear-gradient(135deg, #9a6ce6, #6b4aae); }
+    .btn .icon.play { background: rgba(255,255,255,0.18); color: #fff; font-size: 1rem; }
+
+    @media (max-height: 720px) {
+      .container { padding: 22px 20px 18px; }
+      .title { font-size: 2.6rem; }
+      .subtitle { margin-bottom: 10px; }
+      .desc { margin-bottom: 12px; }
+      .server-info { margin-bottom: 12px; padding: 10px 14px; }
+      .status-card { margin-bottom: 12px; padding: 12px 16px; }
+    }
+
+    /* Latar bergerak: balok pixel melayang */
+    .bg-blocks { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .bg-blocks span {
+      position: absolute; bottom: -24px; border-radius: 2px;
+      background: rgba(201, 160, 255, 0.2);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); }
+      to   { transform: translateY(-115vh) rotate(200deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .bg-blocks { display: none; } }
+    .container { position: relative; z-index: 1; }
+
+    /* ===== Tata letak ringkas: status dipindah ke bawah tombol ===== */
+    .server-info { padding: 9px 14px !important; margin-bottom: 8px !important; position: relative; overflow: hidden; }
+    .server-info .ip { font-size: 0.98rem !important; }
+    .server-info .port { font-size: 0.7rem !important; }
+    .desc { font-size: 0.72rem !important; margin-bottom: 12px !important; line-height: 1.45; }
+
+    .status-card.compact { margin: 12px 0 0 !important; padding: 9px 12px !important; border-radius: 16px; }
+    .status-card.compact .status-header { margin-bottom: 7px !important; }
+    .status-card.compact .status-title { font-size: 0.78rem !important; gap: 7px; }
+    .status-card.compact .status-title span { font-size: 0.78rem !important; }
+    .status-card.compact .status-badge { font-size: 0.65rem !important; padding: 2px 9px !important; }
+    .status-card.compact .status-stats { display: flex !important; gap: 8px !important; margin-bottom: 0 !important; }
+    .status-card.compact .stat-box { flex: 1; padding: 6px 10px !important; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-radius: 12px; }
+    .status-card.compact .stat-label { font-size: 0.66rem !important; margin: 0 !important; }
+    .status-card.compact .stat-value { font-size: 0.88rem !important; }
+    .status-card.compact .refresh-info { font-size: 0.6rem !important; margin-top: 6px !important; text-align: center; }
+
+    .players-box { margin-top: 8px; padding: 7px 10px; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.05); display: flex; align-items: flex-start; gap: 8px; text-align: left; }
+    .pl-label { font-size: 0.66rem; color: var(--text-muted); padding-top: 3px; flex-shrink: 0; }
+    .pl-list { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--text-muted); min-height: 1.2em; align-items: center; }
+    .pl-chip { background: rgba(201,160,255,0.16); border: 1px solid rgba(201,160,255,0.3); color: #efe2ff; border-radius: 20px; padding: 1px 9px; font-size: 0.7rem; }
+
+    .btn .icon.dc { background: #5865F2; padding: 8px; }
+    .btn .icon.dc svg { width: 100%; height: 100%; fill: #fff; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="title">MabarYukk</h1>
+    <p class="subtitle">Pilih tautan yang ingin kamu kunjungi</p>
+
+    <div class="server-info" onclick="copyServer(event)" style="cursor:pointer;">
+      <div class="ip">play.mabaryukk.my.id</div>
+      <div class="port">Port : 25683 · ketuk untuk salin</div>
+    </div>
+
+    <p class="desc">"Harap Join grup terlebih dahulu, Server seringkali mendapatkan perubahan"</p>
+
+    <div class="links">
+      <a href="https://join.mabaryukk.my.id"
+         class="btn primary"
+         onclick="confettiThenGo(event, 'https://join.mabaryukk.my.id')">
+        <div class="icon play">▶</div>
+        <span class="label">Auto Join</span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="https://chat.whatsapp.com/KcfgcV8EpVF6ICdmziZZso?s=cl&p=a&mlu=4&ilr=4&iam=2"
+         class="btn"
+         target="_blank"
+         rel="noopener"
+         onclick="animateClick(event)">
+        <div class="icon wa">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+        </div>
+        <span class="label">Grup WhatsApp</span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="https://discord.gg/3YsbvY633"
+         class="btn"
+         target="_blank"
+         rel="noopener"
+         onclick="animateClick(event)">
+        <div class="icon dc">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+          </svg>
+        </div>
+        <span class="label">Discord</span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a href="https://wa.me/6283164854750"
+         class="btn"
+         target="_blank"
+         rel="noopener"
+         onclick="animateClick(event)">
+        <div class="icon mail">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <span class="label">Contact Admin</span>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+    <div class="status-card compact" id="statusCard" onclick="copyServer(event)">
+      <div class="status-header">
+        <div class="status-title">
+          <div class="status-dot" id="statusDot"></div>
+          <span>Server Bedrock</span>
+        </div>
+        <div class="status-badge" id="statusBadge">Cek...</div>
+      </div>
+
+      <div class="status-stats">
+        <div class="stat-box">
+          <div class="stat-label">Pemain</div>
+          <div class="stat-value loading" id="playerCount">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Ping</div>
+          <div class="stat-value loading" id="pingValue">—</div>
+        </div>
+      </div>
+      <div class="players-box" id="playersBox">
+        <span class="pl-label">Players:</span>
+        <span class="pl-list" id="playerNames">Belum tersambung</span>
+      </div>
+
+      <div class="refresh-info" id="refreshInfo">Memuat status...</div>
+    </div>
+
+    <div class="footer">© 2026 · MabarYukk</div>
+  </div>
+
+  <div class="toast" id="toast">IP Server disalin!</div>
+
+  <script>
+    const SERVER = 'play.mabaryukk.my.id:25683';
+
+    // NetherNet status API
+    const API_URL =
+      'https://icefetch.tools.kt04.com/api/info?host=play.mabaryukk.my.id&port=25683';
+
+    function createRipple(event) {
+      const el = event.currentTarget;
+      const ripple = document.createElement('span');
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.classList.add('ripple');
+
+      el.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    }
+
+
+    // Pas-kan seluruh kartu ke 1 layar (HP: mengecil jika perlu, desktop: sedikit diperbesar)
+    function fitToScreen() {
+      const c = document.querySelector('.container');
+      if (!c) return;
+      c.style.zoom = 1;
+      const availH = window.innerHeight - 24;
+      const availW = window.innerWidth - 32;
+      const maxScale = window.innerWidth >= 768 ? 1.25 : 1;
+      const scale = Math.min(maxScale, availH / c.offsetHeight, availW / c.offsetWidth);
+      c.style.zoom = scale;
+    }
+    window.addEventListener('load', fitToScreen);
+    window.addEventListener('resize', fitToScreen);
+    window.addEventListener('orientationchange', fitToScreen);
+    setTimeout(fitToScreen, 300);
+    setTimeout(fitToScreen, 1200);
+    setInterval(fitToScreen, 2000);
+    document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+    function animateClick(event) {
+      createRipple(event);
+    }
+
+    function copyServer(event) {
+      createRipple(event);
+
+      const text = SERVER;
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('IP Server disalin!');
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('IP Server disalin!');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    async function fetchStatus() {
+      const dot = document.getElementById('statusDot');
+      const badge = document.getElementById('statusBadge');
+      const players = document.getElementById('playerCount');
+      const statusVal = document.getElementById('pingValue');
+      const refreshInfo = document.getElementById('refreshInfo');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+      try {
+        const start = performance.now();
+
+        const res = await fetch(API_URL, {
+          method: 'GET',
+          headers: {
+            'Accept': 'application/json'
+          },
+          cache: 'no-store',
+          signal: controller.signal
+        });
+
+        const latency = Math.round(performance.now() - start);
+
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+
+        const result = await res.json();
+
+        // Validasi respons NetherNet
+        if (
+          result.ok !== true ||
+          result.status < 200 ||
+          result.status >= 300 ||
+          !result.info
+        ) {
+          throw new Error(result.error || 'Invalid NetherNet response');
+        }
+
+        const data = result.info;
+
+        // Server online
+        dot.classList.add('online');
+        badge.classList.add('online');
+        badge.textContent = 'Online';
+
+        // Player count dari metadata NetherNet
+        const online = Number(data.players);
+        const max = Number(data.maxPlayers);
+
+        players.textContent =
+          `${Number.isFinite(online) ? online : '?'} / ${Number.isFinite(max) ? max : '?'}`;
+
+        players.classList.remove('loading');
+
+        // Waktu respons pemeriksaan NetherNet API
+        statusVal.textContent = latency + ' ms';
+        statusVal.classList.remove('loading');
+
+        const now = new Date();
+
+        refreshInfo.textContent =
+          `Diperbarui ${now.toLocaleTimeString('id-ID')}`;
+
+      } catch (err) {
+        dot.classList.remove('online');
+        badge.classList.remove('online');
+
+        if (err.name === 'AbortError') {
+          badge.textContent = 'Timeout';
+          refreshInfo.textContent = 'Pemeriksaan NetherNet timeout';
+
+        } else if (err instanceof TypeError) {
+          badge.textContent = 'Error';
+          refreshInfo.textContent = 'Gagal terhubung ke API (CORS/jaringan)';
+
+        } else {
+          badge.textContent = 'Offline';
+          refreshInfo.textContent = 'Server tidak merespons NetherNet';
+        }
+
+        players.textContent = '—';
+        players.classList.remove('loading');
+
+        statusVal.textContent = '—';
+        statusVal.classList.remove('loading');
+
+        console.error('[NetherNet Status]', err);
+
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // Initial load
+    fetchStatus();
+
+    // Auto refresh setiap 30 detik
+    // API menggunakan cache agar tidak melakukan probe berlebihan.
+    setInterval(fetchStatus, 30000);
+
+    // Ripple animation
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', createRipple);
+    });
+
+    // ===== Latar bergerak =====
+    (function makeBlocks() {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'bg-blocks';
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('span');
+        const size = 6 + Math.random() * 12;
+        s.style.width = s.style.height = size + 'px';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.opacity = (0.35 + Math.random() * 0.65).toFixed(2);
+        s.style.animationDuration = (14 + Math.random() * 16) + 's';
+        s.style.animationDelay = (-Math.random() * 30) + 's';
+        wrap.appendChild(s);
+      }
+      document.body.prepend(wrap);
+    })();
+
+    // ===== Efek confetti lalu pindah =====
+    function confettiThenGo(e, url) {
+      e.preventDefault();
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX || r.left + r.width / 2);
+      const y = (e.clientY || r.top + r.height / 2);
+      const colors = ['#c9a0ff', '#8a5cd6', '#4ade80', '#fde68a', '#ffffff', '#f9a8d4'];
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('i');
+        const size = 5 + Math.random() * 6;
+        p.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;border-radius:2px;' +
+          'width:' + size + 'px;height:' + size + 'px;left:' + x + 'px;top:' + y + 'px;' +
+          'background:' + colors[i % colors.length] + ';';
+        document.body.appendChild(p);
+        const dx = (Math.random() - 0.5) * 260;
+        const dy = -60 - Math.random() * 160;
+        p.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (Math.random() * 360) + 'deg)', opacity: 1, offset: 0.55 },
+          { transform: 'translate(' + (dx * 1.15) + 'px,' + (dy + 230) + 'px) rotate(' + (Math.random() * 540) + 'deg)', opacity: 0 }
+        ], { duration: 750 + Math.random() * 250, easing: 'cubic-bezier(.2,.7,.4,1)' })
+          .onfinish = function () { p.remove(); };
+      }
+      setTimeout(function () { window.location.href = url; }, 450);
+    }
+
+    // ===== Tagline berganti (edit daftar di sini) =====
+    function rotateTagline(el, list) {
+      if (!el || list.length < 2) return;
+      let i = 0;
+      el.style.transition = 'opacity 0.4s ease';
+      setInterval(function () {
+        el.style.opacity = 0;
+        setTimeout(function () {
+          i = (i + 1) % list.length;
+          el.textContent = list[i];
+          el.style.opacity = 1;
+        }, 400);
+      }, 3500);
+    }
+
+    // Pilihan tagline (edit sesukamu)
+    rotateTagline(document.querySelector('.subtitle'), [
+      'Pilih tautan yang ingin kamu kunjungi',
+      'Yuk mabar bareng! ⛏️',
+      'Server Minecraft Bedrock',
+      'Join dulu grupnya ya 💜'
+    ]);
+
+    // ===== Nama pemain online (langsung dari panel Pterodactyl) =====
+    // CATATAN: API key di bawah ini terlihat oleh siapa pun yang membuka source web.
+    // Pakai akun uji coba saja, dan hapus/ganti key-nya kalau sudah tidak dipakai.
+    const PANEL_URL = 'https://gamehost.lavahosting.id';
+    const SERVER_ID = '5c461ca8';
+    const API_KEY   = 'ptlc_KBlvDjl0Uxn3Vjn1vUNrRkrYmWdC3GBbpmX7LyHPPpp';
+    const MAX_CHIPS = 6;
+    const CACHE_MS  = 60000; // jangan kirim perintah "list" terlalu sering
+
+    function renderNames(names) {
+      const el = document.getElementById('playerNames');
+      el.textContent = '';
+      if (!names.length) { el.textContent = 'Belum ada yang online'; return; }
+      names.slice(0, MAX_CHIPS).forEach(function (n) {
+        const c = document.createElement('span');
+        c.className = 'pl-chip';
+        c.textContent = n.slice(0, 20);
+        el.appendChild(c);
+      });
+      if (names.length > MAX_CHIPS) {
+        const more = document.createElement('span');
+        more.className = 'pl-chip';
+        more.textContent = '+' + (names.length - MAX_CHIPS);
+        el.appendChild(more);
+      }
+    }
+
+    // Kirim "list" lewat websocket konsol panel lalu baca balasannya
+    function fetchPlayersFromPanel() {
+      return new Promise(async function (resolve, reject) {
+        let ws, done = false, header = false, names = [], timer;
+        function finish(err) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { ws && ws.close(); } catch (e) {}
+          err ? reject(err) : resolve(names);
+        }
+        try {
+          const r = await fetch(PANEL_URL + '/api/client/servers/' + SERVER_ID + '/websocket', {
+            headers: {
+              'Authorization': 'Bearer ' + API_KEY,
+              'Accept': 'application/vnd.pterodactyl.v1+json'
+            }
+          });
+          if (!r.ok) throw new Error('panel HTTP ' + r.status);
+          const j = await r.json();
+          ws = new WebSocket(j.data.socket);
+          timer = setTimeout(function () { finish(new Error('timeout')); }, 8000);
+          ws.onopen = function () { ws.send(JSON.stringify({ event: 'auth', args: [j.data.token] })); };
+          ws.onerror = function () { finish(new Error('websocket error')); };
+          ws.onmessage = function (m) {
+            let d; try { d = JSON.parse(m.data); } catch (e) { return; }
+            if (d.event === 'auth success') {
+              ws.send(JSON.stringify({ event: 'send command', args: ['list'] }));
+            } else if (d.event === 'console output' && d.args && d.args[0] != null) {
+              const line = String(d.args[0]).replace(/\x1b\[[0-9;]*m/g, '').replace(/\r/g, '').trim();
+              const h = line.match(/There are (\d+)\/(\d+) players online/i);
+              if (h) {
+                header = true;
+                if (Number(h[1]) === 0) { finish(); return; }
+                setTimeout(function () { finish(); }, 900); // tunggu baris nama
+                return;
+              }
+              if (header && line && line.charAt(0) !== '[') {
+                line.split(',').forEach(function (n) {
+                  n = n.trim();
+                  if (n) names.push(n);
+                });
+              }
+            }
+          };
+        } catch (e) { finish(e); }
+      });
+    }
+
+    async function loadPlayerNames() {
+      const el = document.getElementById('playerNames');
+      if (!el) return;
+      try {
+        const c = JSON.parse(localStorage.getItem('mabar_players') || 'null');
+        if (c && Date.now() - c.t < CACHE_MS) { renderNames(c.names); return; }
+      } catch (e) {}
+      try {
+        const names = await fetchPlayersFromPanel();
+        renderNames(names);
+        try { localStorage.setItem('mabar_players', JSON.stringify({ t: Date.now(), names: names })); } catch (e) {}
+      } catch (err) {
+        console.error('[Players]', err);
+        el.textContent = 'Gagal memuat';
+      }
+    }
+    loadPlayerNames();
+    setInterval(loadPlayerNames, 60000);
+  </script>
+</body>
+</html>
